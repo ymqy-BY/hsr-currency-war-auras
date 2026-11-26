@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="崩坏：星穹铁道「货币战争」主角光环图鉴追踪工具。玩家自制，非官方。">
+  <meta name="robots" content="noindex">
+  <title>货币战争 · 主角光环图鉴（玩家自制）</title>
+  <link rel="icon" href="icons/001.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <header class="site-header">
+    <p class="disclaimer">玩家自制图鉴追踪工具，与米哈游 / HoYoverse 无关，非官方产品，不代表官方立场。</p>
+    <div class="header-main">
+      <div class="titles">
+        <p class="game">崩坏：星穹铁道　货币战争·入画奇航</p>
+        <h1>主角光环图鉴</h1>
+      </div>
+      <div class="progress-block" aria-live="polite">
+        <div class="progress-count"><span id="done-count">0</span><span class="slash">/</span><span id="total-count">82</span></div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="82" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-caption" id="progress-caption">尚未点亮</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">搜索光环名称</span>
+        <input type="search" id="search" placeholder="搜索光环名称…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="filters" role="tablist" aria-label="筛选">
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" class="filter" data-filter="done" aria-pressed="false">已完成</button>
+        <button type="button" class="filter" data-filter="todo" aria-pressed="false">未完成</button>
+      </div>
+      <div class="tools">
+        <label class="toggle">
+          <input type="checkbox" id="show-effects">
+          <span>显示效果</span>
+        </label>
+        <button type="button" id="btn-export" title="把进度下载为 JSON，方便换设备备份">导出进度</button>
+        <button type="button" id="btn-import" title="从备份 JSON 恢复进度">导入进度</button>
+        <button type="button" id="btn-reset" class="danger">清除进度</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p class="empty" id="empty" hidden>没有符合条件的光环。</p>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>进度只保存在你的浏览器本地（localStorage），不会上传到任何服务器。换设备请先「导出进度」再在新设备上「导入进度」。</p>
+    <p>名单按游戏内图鉴顺序排列，并与 <a href="https://wiki.biligame.com/sr/%E4%B8%BB%E8%A7%92%E5%85%89%E7%8E%AF%E4%B8%80%E8%A7%88" rel="noopener noreferrer" target="_blank">哔哩哔哩游戏 WIKI「主角光环一览」</a> 核对（共 82 个）。「自我拷贝」图标为根据未揭示剪影复原的占位图。</p>
+    <p>游戏内容及相关美术素材的版权归米哈游所有，本页仅供玩家记录收集进度。</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
