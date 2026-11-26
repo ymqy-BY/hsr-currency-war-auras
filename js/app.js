@@ -92,9 +92,7 @@
     els.empty.hidden = visible.length !== 0;
     const html = visible.map((a) => {
       const lit = done.has(a.name);
-      const badge = a.placeholderIcon
-        ? `<span class="badge" title="${escapeHtml(a.placeholderNote || "占位图标")}">占位图标</span>`
-        : "";
+      const badge = "";
       const effect = a.effect
         ? `<p class="effect">${escapeHtml(a.effect)}</p>`
         : "";
