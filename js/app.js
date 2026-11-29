@@ -101,8 +101,38 @@
     return lit.concat(unlit);
   }
 
+  const iconUris = Object.create(null);
+  const ICON_PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+
+  function iconSrc(path) {
+    return iconUris[path] || ICON_PLACEHOLDER;
+  }
+
+  function applyLoadedIcons() {
+    els.grid.querySelectorAll("img.icon[data-icon]").forEach((img) => {
+      const uri = iconUris[img.dataset.icon];
+      if (uri && img.getAttribute("src") !== uri) img.src = uri;
+    });
+  }
+
+  async function loadIconPacks(packs) {
+    if (!Array.isArray(packs) || !packs.length) return;
+    await Promise.all(packs.map(async (url) => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(res.statusText);
+        const map = await res.json();
+        Object.assign(iconUris, map);
+        applyLoadedIcons();
+      } catch (err) {
+        console.error("图标包加载失败", url, err);
+      }
+    }));
+  }
+
   function render() {
     const visible = visibleAuras();
+    els.empty.textContent = "没有符合条件的光环。";
     els.empty.hidden = visible.length !== 0;
     const html = visible.map((a) => {
       const lit = done.has(a.name);
@@ -111,7 +141,7 @@
         ? `<p class="effect">${escapeHtml(a.effect)}</p>`
         : "";
       return `<button type="button" class="card${lit ? " lit" : ""}" data-name="${escapeAttr(a.name)}" aria-pressed="${lit}" aria-label="${escapeAttr(a.name)}，${lit ? "已点亮，点击取消" : "未点亮，点击点亮"}">
-        <span class="icon-wrap"><img class="icon" src="${escapeAttr(a.icon)}" alt="" width="192" height="192" loading="lazy"></span>
+        <span class="icon-wrap"><img class="icon" src="${escapeAttr(iconSrc(a.icon))}" data-icon="${escapeAttr(a.icon)}" alt="" width="192" height="192" loading="lazy"></span>
         <p class="name">${escapeHtml(a.name)}${badge}</p>
         ${effect}
       </button>`;
@@ -225,6 +255,9 @@
 
   async function init() {
     loadProgress();
+    els.grid.innerHTML = "";
+    els.empty.hidden = false;
+    els.empty.textContent = "正在加载图鉴…";
     let data;
     try {
       const res = await fetch("data/auras.json");
@@ -233,7 +266,7 @@
     } catch (err) {
       els.grid.innerHTML = "";
       els.empty.hidden = false;
-      els.empty.textContent = "无法加载图鉴数据。请用本地静态服务器打开本目录（例如 python3 -m http.server），不要直接双击打开文件。";
+      els.empty.textContent = "图鉴数据加载失败，请稍后刷新页面再试。";
       console.error(err);
       return;
     }
@@ -242,6 +275,7 @@
       console.warn("名单中存在重名");
     }
     render();
+    loadIconPacks(data.iconPacks);
 
     els.grid.addEventListener("click", (ev) => {
       const card = ev.target.closest(".card");
