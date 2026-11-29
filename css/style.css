@@ -142,6 +142,21 @@ h1 {
   max-width: 1280px;
   margin: 0 auto;
 }
+.storage-hint {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.1rem 0.85rem;
+}
+.storage-hint p {
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #f0d4a0;
+  background: rgba(240, 212, 160, 0.1);
+  border: 1px solid rgba(240, 212, 160, 0.28);
+}
 .search { flex: 1 1 200px; min-width: 160px; }
 .search input {
   width: 100%;
