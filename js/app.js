@@ -87,8 +87,22 @@
     return true;
   }
 
+  // 「全部」：已完成在前、未完成在后；组内保持 auras.json 图鉴顺序。
+  // 「已完成 / 未完成」不过这一层，直接沿用数组顺序。
+  function visibleAuras() {
+    const matched = auras.filter(matches);
+    if (filter !== "all") return matched;
+    const lit = [];
+    const unlit = [];
+    for (const a of matched) {
+      if (done.has(a.name)) lit.push(a);
+      else unlit.push(a);
+    }
+    return lit.concat(unlit);
+  }
+
   function render() {
-    const visible = auras.filter(matches);
+    const visible = visibleAuras();
     els.empty.hidden = visible.length !== 0;
     const html = visible.map((a) => {
       const lit = done.has(a.name);
@@ -119,6 +133,11 @@
     if (done.has(name)) done.delete(name);
     else done.add(name);
     saveProgress();
+    // 「全部」里点亮/取消后必须立刻重新分组，不能只改样式留在原位。
+    if (filter === "all") {
+      render();
+      return;
+    }
     const card = els.grid.querySelector(`[data-name="${cssAttr(name)}"]`);
     if (card) {
       const lit = done.has(name);
